@@ -1,0 +1,763 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zolaz</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link href="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+
+</head>
+<style>
+  
+</style>
+
+<body>
+  <section class="site-wrapper">
+    <!-- Header -->
+    <header class="nav">
+      <div class="container-fluid d-flex justify-content-between align-items-center">
+        <div class="logo">
+          <a href="#"><img src="assets/images/logo.png" alt="Logo" /></a>
+        </div>
+        <div id="mainListDiv" class="main_list">
+          <ul class="navlinks m-0">
+            <a href="#"><img src="assets/images/header-call.png" alt="Call" /><span>+1-809-795-0054</span></a>
+            <a href="#"><i class="fa-solid fa-magnifying-glass"></i></a>
+            <a href="javascript:void(0);" id="hamburgerIcon">
+              <img src="assets/images/hamburger.png" alt="Menu" />
+            </a>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Side Menu -->
+    <div id="side-menu" class="side-menu">
+      <div class="menu-logo text-center">
+         <img src="assets/images/logo.png" alt="">
+      </div>
+      
+      <button class="close-btn" id="close-menu-btn">
+        <img src="assets/images/cross-icon.png" alt="Close Icon" />
+      </button>
+    <li class="">
+      <ul class="menu-list">
+      <li><a href="#">Villa Collection</a></li>
+      <li><a href="#">Join our collection</a></li>
+      <li><a href="#">Property management</a></li>
+      <li><a href="#">Golf</a></li>
+      <li><a href="#">Guides</a></li>
+      <li><a href="#">Request service</a></li>
+      <li><a href="#">About us</a></li>
+      <li><a href="#">FAQ</a></li>
+      <li><a href="#">Contact us</a></li>
+    </ul>
+</li>
+    </div>
+
+    <!-- Overlay -->
+    <div id="overlay" class="overlay"></div>
+  </section>
+
+
+  <section class="video-section">
+    <video autoplay="true" loop="true" muted>
+      <source src="https://zolaz-admin.webdesignvrvr.com/uploads/uploads/video-66e7f8eae8381.mp4" type="video/mp4" />
+      Your browser does not support the video tag.
+    </video>
+    <div class="banner-detail">
+      <div class="text-center mb-lg-4">
+        <p class="banner-heading mb-0">Places that <i>feel</i> like home</p>
+        <p class="banner-subheading mb-0">
+          (if home had a concierge and a view)
+        </p>
+        <button class="floating-button mt-4 mb-0"> Join our collection</button>
+      </div>
+    </div>
+    <form id="bookingForm" class="booking-form d-flex  bg-white w-100" >
+      <!-- Destination -->
+      <div class="d-flex align-items-center border-end border-warning">
+        <div class="input-group booking-input w-100">
+          <span class="input-group-text bg-white border-0 px-2" >
+            <i class="fa-solid fa-location-dot"></i>
+          </span>
+          <input type="text" class="form-control border-0" placeholder="Where are you going?" id="destination"
+            required />
+        </div>
+      </div>
+
+      <!-- Date -->
+      <div class="d-flex align-items-center border-end border-warning">
+        <div class="input-group booking-input w-100">
+          <span class="input-group-text bg-white border-0 px-2" >
+            <i class="fa-regular fa-calendar"></i>
+          </span>
+          <input type="text" class="form-control border-0" id="dateRange" placeholder="Check-in — Check-out" readonly />
+        </div>
+      </div>
+
+      <!-- Guests -->
+      <div class="d-flex align-items-center border-end border-warning position-relative">
+        <div class="input-icon">
+          <i class="fa-solid fa-user"></i>
+        </div>
+        <button type="button" class="btn w-100 text-start dropdown-toggle border-0" id="guestBtn"
+          data-bs-toggle="dropdown" aria-expanded="false">
+          <span id="guestSummary">2 adults · 0 children · 1 room</span>
+        </button>
+        <ul class="dropdown-menu p-3 w-100">
+          <li class="mb-3">
+            <label class="form-label mb-1">Adults</label>
+            <div class="input-group booking-input">
+              <button type="button" class="btn  guestAdjustBtn" data-type="adults"
+                data-action="decrement">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <input type="text" class="form-control text-center" id="adultsCount" value="2" readonly />
+              <button type="button" class="btn  guestAdjustBtn" data-type="adults"
+                data-action="increment">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </li>
+          <li class="mb-3">
+            <label class="form-label mb-1">Children</label>
+            <div class="input-group booking-input">
+              <button type="button" class="btn  guestAdjustBtn" data-type="children"
+                data-action="decrement">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <input type="text" class="form-control text-center" id="childrenCount" value="0" readonly />
+              <button type="button" class="btn  guestAdjustBtn" data-type="children"
+                data-action="increment">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </li>
+          <li class="mb-3">
+            <label class="form-label mb-1">Rooms</label>
+            <div class="input-group booking-input">
+              <button type="button" class="btn  guestAdjustBtn" data-type="rooms"
+                data-action="decrement">
+                <i class="fa-solid fa-minus"></i>
+              </button>
+              <input type="text" class="form-control text-center" id="roomsCount" value="1" readonly />
+              <button type="button" class="btn  guestAdjustBtn" data-type="rooms"
+                data-action="increment">
+                <i class="fa-solid fa-plus"></i>
+              </button>
+            </div>
+          </li>
+          <li class="border-top pt-3">
+            <div class="form-check form-switch d-flex align-items-center">
+              <input class="form-check-input me-2" type="checkbox" role="switch" id="travelWithPets" />
+              <label class="form-check-label" for="travelWithPets">Traveling with pets?</label>
+            </div>
+            <small class="text-muted d-block mt-2">Assistance animals aren’t considered pets.</small>
+            <a href="#" class="d-block small">Read more about traveling with assistance animals</a>
+          </li>
+          <li class="mt-3 text-center">
+            <button type="button" class="btn btn-outline-primary w-100" id="doneBtn">
+              Done
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Search Button -->
+      <div class="d-flex align-items-center book-btn">
+        <button type="submit" class="btn  text-white fw-semibold px-4">
+          Search
+        </button>
+      </div>
+    </form>
+  </section>
+  <section class="destinations cus_margin">
+    <div class="container text-center mb-4">
+      <h2 class="mb-3">Unique homes, outstanding destinations</h2>
+      <p class="mb-4">Welcome to Zolaz, your gateway to elegance in the most sought-after locations in the Caribbean</p>
+    </div>
+    <div class="container">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <div class="card">
+            <img class="card-bg-img" src="assets/images/des-1.webp" alt="" />
+            <div class="card-text-overlay">
+              Dominican Republic <img class="flag-icon" src="assets/images/flag-1.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6">
+          <div class="card">
+            <img class="card-bg-img" src="assets/images/des-2.webp" alt="" />
+            <div class="card-text-overlay">
+              United States <img class="flag-icon" src="assets/images/flag-3.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <img class="card-bg-img" src="assets/images/des-3.png" alt="" />
+            <div class="card-text-overlay">
+              Barbados <img class="flag-icon" src="assets/images/flag-5.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <img class="card-bg-img" src="assets/images/des-4.webp" alt="" />
+            <div class="card-text-overlay">
+              St. Barths <img class="flag-icon" src="assets/images/flag-2.png" alt="" />
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="card">
+            <img class="card-bg-img" src="assets/images/des-1.webp"
+              alt="Varanasi India riverfront with old buildings and boats moored at water edge" />
+            <div class="card-text-overlay">
+              Dominican Republic <img class="flag-icon" src="assets/images/flag-1.jpg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="experience cus_margin">
+    <div class="container ">
+     <h2 class="mb-4 text-center">The Zolaz experience</h2>
+      <div class="row">
+        <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class="bg-primary-soft icon-flip position-relative icon-shape icon-xxl rounded-3 mb-4">
+              <div class="icon"><img src="assets/images/icon-1.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Curated collection</h6>
+            <p>
+           Enjoy a haven of luxury living with our thoughtfully curated villa selection.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class="bg-primary-soft icon-flip position-relative icon-shape icon-xxl rounded-3 mb-4">
+              <div class="icon"><img src="assets/images/icon-2.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Remarkable locations</h6>
+            <p>
+          Explore the hidden gems of the Caribbean in our stunning locations.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class=" icon-flip position-relative icon-shape  mb-4">
+              <div class="icon"><img src="assets/images/icon-3.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Confidentiality</h6>
+            <p>
+         Ensure your privacy with the discreet service from our staff.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class="icon-flip position-relative icon-shape  mb-4">
+              <div class="icon"><img src="assets/images/icon-4.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Luxury amenities</h6>
+            <p>
+        Savor the lavish comforts of world-class amenities at your fingertips.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class=" icon-flip position-relative icon-shape  mb-4">
+              <div class="icon"><img src="assets/images/icon-5.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Trip designers</h6>
+            <p>
+        Immerse yourself in your dream holidays with our expert touch.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+         <div class="col-12 col-sm-12 col-md-6 col-lg-4 col-xl-4 mb-3">
+          <div class="feature-item mb-5 position-relative  rounded-4 p-5">
+            <div class="icon-flip position-relative icon-shape mb-4">
+              <div class="icon"><img src="assets/images/icon-6.png" alt="infinia"></div>
+            </div>
+            <h6 class="fw-semibold">Local expertise</h6>
+            <p>
+      Embark on a journey of discovery with our seasoned local specialists.
+            </p>
+            <div class="position-absolute end-0 top-0"><img src="assets/images/bg-2.webp" alt="image">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="container dream-trip-cta cus_margin">
+  <div class="trip-bg-wrapper">
+
+    <img src="https://zolaz-admin.webdesignvrvr.com/uploads/cms/687f68a8ebf5b.webp" alt="trip background" class="trip-bg-image" />
+
+   
+  </div>
+
+  <div class="trip-content container text-center text-white  ">
+    <h2 class="trip-heading mb-4">
+      Reach out to our trip designers and let us tailor your dream getaway
+    </h2>
+    <a class="trip-btn " href="/plan-your-trip">Plan your trip</a>
+  </div>
+</section>
+<section class="card-silder cus_margin">
+  <div class="container text-center mb-4">
+      <h2 class="mb-3">The Caribbean's most exceptional homes</h2>
+      <p class="mb-4">Discover the epitome of Caribbean elegance and comfort, embodied in our carefully curated luxury villa collection, <span class="d-lg-block "></span> complemented by our top-notch service.</p>
+    </div>
+  <div class="container">
+    <div class="row">
+      <div class="col-md-4 ">
+        
+      
+         <div class="card  border-0">
+          <div class="wishlist-icon">
+        <i class="fa-regular fa-heart"></i>
+      </div>
+   
+    <div class="swiper card-img">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="assets/images/silder-1.webp" alt="Beach 1"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-2.webp"alt="Beach 2"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-img3.jpg" alt="Beach 3"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-img4.webp" alt="Beach 4"></div>
+      </div>
+
+  
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+      <div class="swiper-pagination"></div>
+    </div>
+
+
+   <div class="card-content">
+      <div class="card-title">7-BR Luxury Beachfront Paradise with Ocean Views</div>
+
+      <div class="card-rating">
+        <i class="fa-solid fa-star"></i> 0 (0)
+      </div>
+
+      <div class="card-info mt-2">
+        <i class="fa-solid fa-user-group"></i> 14 guests &nbsp; • &nbsp;
+        <i class="fa-solid fa-door-open"></i> 7 bedrooms &nbsp; • &nbsp;
+        <i class="fa-solid fa-bed"></i> 7 beds
+      </div>
+
+      <div class="card-price mt-2">
+        <i class="fa-solid fa-dollar-sign"></i>3200 <span>/ night</span>
+      </div>
+    </div>
+  </div>
+      </div>
+       <div class="col-md-4 ">
+      
+      
+         <div class="card  border-0">
+          <div class="wishlist-icon">
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+    <div class="swiper card-img">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="assets/images/silder-6.webp" alt="Beach 1"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-7.jpg"alt="Beach 2"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-8.webp" alt="Beach 3"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-9.webp" alt="Beach 4"></div>
+      </div>
+
+      
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+
+      <div class="swiper-pagination"></div>
+    </div>
+
+
+   <div class="card-content">
+      <div class="card-title">Exquisite Luxury Beachfront Hacienda Retreat</div>
+      <div class="location">
+         <i class="fa-solid fa-location-dot"></i>&nbsp;  Cabrera 
+      </div>
+      <div class="card-rating">
+        <i class="fa-solid fa-star"></i> 0 (0)
+      </div>
+
+      <div class="card-info mt-2">
+       
+        <i class="fa-solid fa-user-group"></i> 18 guests &nbsp; • &nbsp;
+        <i class="fa-solid fa-door-open"></i> 9 bedrooms &nbsp; • &nbsp;
+        <i class="fa-solid fa-bed"></i> 9 beds
+      </div>
+
+      <div class="card-price mt-2">
+        <i class="fa-solid fa-dollar-sign"></i>5780 <span>/ night</span>
+      </div>
+    </div>
+  </div>
+      </div>
+       <div class="col-md-4 ">
+     
+      
+         <div class="card  border-0">
+          <div class="wishlist-icon">
+        <i class="fa-regular fa-heart"></i>
+      </div>
+
+    <div class="swiper card-img">
+      <div class="swiper-wrapper">
+        <div class="swiper-slide"><img src="assets/images/silder-10.webp" alt="Beach 1"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-11.webp"alt="Beach 2"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-12.webp" alt="Beach 3"></div>
+        <div class="swiper-slide"><img src="assets/images/silder-13.jpg" alt="Beach 4"></div>
+      </div>
+
+
+      <div class="swiper-button-next"></div>
+      <div class="swiper-button-prev"></div>
+
+ 
+      <div class="swiper-pagination"></div>
+    </div>
+
+
+   <div class="card-content">
+      <div class="card-title">Sophisticated villas with private pools and staff</div>
+
+      <div class="location">
+         <i class="fa-solid fa-location-dot"></i>&nbsp;  Punta Cana
+      </div>
+      <div class="card-rating">
+        <i class="fa-solid fa-star"></i> 0 (0)
+      </div>
+
+      <div class="card-info mt-2">
+       
+        <i class="fa-solid fa-user-group"></i> 20 guests &nbsp; • &nbsp;
+        <i class="fa-solid fa-door-open"></i> 9 bedrooms &nbsp; • &nbsp;
+        <i class="fa-solid fa-bed"></i> 12 beds
+      </div>
+
+      <div class="card-price mt-2 ">
+        <i class="fa-solid fa-dollar-sign"></i>3580 <span>/ night</span>
+      </div>
+    </div>
+  </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+ <section class="container text-center cus_margin">
+   <div class="container text-center mb-4">
+      <h2 class="mb-3">Indulge in the extraordinary</h2>
+      <p class="mb-4">We redefine luxury vacations. Every moment is meticulously crafted, every detail thoughtfully attended
+        to, setting the stage for experiences  <span class="d-lg-block">you’ll cherish forever.</span></p>
+    </div>
+   
+
+   <div class="row g-4">
+  <article class="col-12 col-md-6 col-lg-4 mb-3">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ccb1b55e-b195-4885-b260-93d58aee28da.png" alt="Child equipment rental">
+      <h3 class="service-title">Child equipment rental</h3>
+    </div>
+  </article>
+
+  <article class="col-12 col-md-6 col-lg-4 mb-3">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2ad0b7b9-fe8a-40bf-9ee8-a3f07eb121cb.png" alt="Transfer">
+      <h3 class="service-title">Transfer</h3>
+    </div>
+  </article>
+
+  <article class="col-12 col-md-6 col-lg-4 mb-3">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/bca7c708-61a6-4387-969d-42620b88ca52.png" alt="Experiences">
+      <h3 class="service-title">Experiences</h3>
+    </div>
+  </article>
+
+  <article class="col-12 col-md-6 col-lg-4">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/f31dc8d9-ecd0-4490-8ce8-e84771834ad5.png" alt="Special Occasion">
+      <h3 class="service-title">Special Occasion</h3>
+    </div>
+  </article>
+
+  <article class="col-12 col-md-6 col-lg-4">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cbb6687b-32e7-47fb-a475-504017012cf8.png" alt="Childcare">
+      <h3 class="service-title">Childcare</h3>
+    </div>
+  </article>
+
+  <article class="col-12 col-md-6 col-lg-4">
+    <div class="service-card">
+      <img class="service-img" src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fbb1d190-4934-4f00-a1d6-70b1dddb9662.png" alt="Sports equipment rental">
+      <h3 class="service-title">Sports equipment rental</h3>
+    </div>
+  </article>
+   </div>
+
+
+    <button class="floating-button no-floating mt-4 mb-0"> Discover more</button>
+  </section>
+  <section class="testimonial-section container cus_margin">
+    <div class="row align-items-start">
+
+      <div class="col-md-4 mb-4 mb-md-0">
+        <div class="testimonial-title">
+          <h2>What Our Guests Say</h2>
+          <div class="custom-nav">
+            <button class="custom-arrow" id="prevBtn"><img width="70%" src="assets/images/arrow-preview.png" alt=""></button>
+            <button class="custom-arrow" id="nextBtn"><img width="70%" src="assets/images/arrow-preview.png" alt=""></button>
+          </div>
+        </div>
+      </div>
+
+   
+      <div class="col-md-8">
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+        
+            <div class="swiper-slide second-swiper">
+              <div class="quote-icon">“</div>
+              <div class="testimonial-text">
+                We loved every minute of our stay at the beautiful Arricife Beach House. The staff were amazing and treated us like royalty!
+              </div>
+              <div class="stars">★★★★★</div>
+              <img class="author-img" src="assets/images/review-1.jpg" alt="Marine" />
+              <div class="testimonial-author">Marine</div>
+              <div class="testimonial-location">Las Hamacas</div>
+              <div class="testimonial-date">2021-12-24</div>
+            </div>
+
+       
+            <div class="swiper-slide second-swiper">
+              <div class="quote-icon">“</div>
+              <div class="testimonial-text">
+                The house is incredible and just steps away from the golf course and beach. Best vacation ever!
+              </div>
+              <div class="stars">★★★★★</div>
+              <img class="author-img" src="assets/images/review-2.jpg" alt="Tom" />
+              <div class="testimonial-author">Tom</div>
+              <div class="testimonial-location">Las Hamacas</div>
+              <div class="testimonial-date">2021-12-24</div>
+            </div>
+
+       
+            <div class="swiper-slide second-swiper">
+              <div class="quote-icon">“</div>
+              <div class="testimonial-text">
+                If you’re thinking of booking this villa, stop thinking and just do it! The villa is beyond expectations.
+              </div>
+              <div class="stars">★★★★★</div>
+              <img class="author-img" src="assets/images/review-3.jpg" alt="Towanda" />
+              <div class="testimonial-author">Towanda</div>
+              <div class="testimonial-location">Las Hamacas</div>
+              <div class="testimonial-date">2021-12-24</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="container property-collection cus_margin">
+  <div class="row align-items-center gy-5">
+
+    <div class="col-12 col-md-6">
+      <div class="property-slider swiper">
+        <div class="swiper-wrapper">
+          <div class="property-slide swiper-slide">
+            <img src="assets/images/silder-13.jpg" alt="">
+          </div>
+          <div class="property-slide swiper-slide">
+            <img src="assets/images/silder-14.jpg" alt="">
+          </div>
+          <div class="property-slide swiper-slide">
+            <img src="assets/images/silder-15.webp" alt="">
+          </div>
+          <div class="property-slide swiper-slide">
+            <img src="assets/images/silder-16.webp" alt="">
+          </div>
+        </div>
+
+        <div class="slider-nav-prev swiper-button-prev"></div>
+        <div class="slider-nav-next swiper-button-next"></div>
+      </div>
+    </div>
+
+  
+    <div class="col-12 col-md-6">
+      <div class="collection-content ">
+        <h2>Join our collection</h2>
+        <p class="subtitle">Experience a personalized, passionate approach to the stewardship of your Caribbean home</p>
+
+        <div class="benefits-grid row row-cols-2 g-3">
+          <div class="benefit-item col">
+            <div class="benefit-icon"><img src="assets/images/icon-6.png" alt=""></div>
+            <span class="benefit-text">Guest screening</span>
+          </div>
+          <div class="benefit-item col">
+            <div class="benefit-icon"><img src="assets/images/icon-7.png" alt=""></div>
+            <span class="benefit-text">Attention to detail</span>
+          </div>
+          <div class="benefit-item col">
+            <div class="benefit-icon"><img src="assets/images/icon-8.png" alt=""></div>
+            <span class="benefit-text">Hands-free profitability</span>
+          </div>
+          <div class="benefit-item col">
+            <div class="benefit-icon"><img src="assets/images/icon-9.png" alt=""></div>
+            <span class="benefit-text">Trustworthiness</span>
+          </div>
+        </div>
+
+        <button class="floating-button no-floating mt-4 mb-0">Apply now</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="video-container cus_margin" id="videoContainer">
+  <img src="https://i.ytimg.com/vi/3KKUFc4h0FY/hqdefault.jpg" alt="Thumbnail" />
+  <div class="play-button" id="playButton"></div>
+  <iframe id="videoIframe"
+    src=""
+    allowfullscreen
+    allow="autoplay; encrypted-media"
+  ></iframe>
+</section>
+<footer class="footer">
+  <div class="container">
+    
+    
+    <div class="brand-area">
+      <img src="assets/images/footer-logo.png" alt="">
+      <p>At Zolaz, we believe in providing more than just a fantastic villa. With a keen attention to detail, integrity, commitment, and teamwork, we ensure every interaction is rewarding and every stay memorable.</p>
+      <div class="trust-icons">
+        <img src="assets/images/certificate1.png" alt="BBB">
+        <img src="assets/images/certificate2.png" alt="McAfee">
+      </div>
+    </div>
+
+    <div class="row mt-5 gy-4">
+
+      <div class="col-md-3">
+        <h5>Quick Links</h5>
+        <a href="#">Villa Collection</a>
+        <a href="#">Destinations</a>
+        <a href="#">Join our collection</a>
+        <a href="#">Property management</a>
+        <a href="#">Golf</a>
+        <a href="#">Guides</a>
+        <a href="#">Request service</a>
+        <a href="#">About us</a>
+        <a href="#">FAQ</a>
+        <a href="#">Contact us</a>
+      </div>
+
+
+      <div class="col-md-2">
+        <h5>Destinations</h5>
+        <a href="#">Dominican Republic</a>
+        <a href="#">United States</a>
+        <a href="#">Barbados</a>
+        <a href="#">St. Barths</a>
+      </div>
+
+
+      <div class="col-md-2">
+        <h5>More</h5>
+        <a href="#">Careers</a>
+        <a href="#">Sustainability</a>
+        <a href="#">Privacy policy</a>
+        <a href="#">Terms and conditions</a>
+      </div>
+
+
+      <div class="col-md-2">
+        <h5>Contact Us</h5>
+        <p><i class="bi bi-envelope"></i> hello@zolaz.com</p>
+        <p><i class="bi bi-whatsapp"></i> WhatsApp</p>
+        <p><i class="bi bi-telephone"></i> +1-809-795-0054</p>
+        <p><i class="bi bi-telephone"></i> +1-305-741-9983</p>
+      </div>
+
+
+      <div class="col-md-3">
+        <h5>Subscribe</h5>
+        <p class="newsletter-desc">You’ll receive insider villa updates and travel inspiration.</p>
+        <form class="d-flex newsletter-box">
+          <input type="email" class="form-control" placeholder="Email address*" required />
+          <button type="submit"><img src="assets/images/arrow-preview.png" alt=""></button>
+        </form>
+        <div class="social-icons mt-3 d-flex gap-3">
+          <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-youtube"></i></a>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="footer-bottom mt-5">
+      © 2025 <strong>Zolaz</strong>. All Rights Reserved.
+    </div>
+  </div>
+</footer>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+ 
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+  <script src="https://cdn.jsdelivr.net/npm/moment@2.29.4/moment.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/daterangepicker/daterangepicker.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+       <script src="assets/js/script.js"></script>
+
+
+  <script>
+
+  </script>
+</body>
+
+</html>
